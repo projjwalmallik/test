@@ -9,7 +9,14 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app needs camera access to take photos",
+        "NSPhotoLibraryUsageDescription": "This app needs photo library access to select images",
+        "NSLocationWhenInUseUsageDescription": "This app needs location access",
+        "NSMicrophoneUsageDescription": "This app needs microphone access",
+        "NSContactsUsageDescription": "This app needs contacts access"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +26,18 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.test",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECORD_AUDIO",
+        "READ_CONTACTS"
+      ]
     },
     "web": {
       "output": "static",
@@ -37,6 +55,19 @@
           "dark": {
             "backgroundColor": "#000000"
           }
+        }
+      ],
+      [
+        "react-native-permissions",
+        {
+          "iosPermissions": [
+            "Camera",
+            "PhotoLibrary",
+            "LocationWhenInUse",
+            "Microphone",
+            "Contacts",
+            "Notifications"
+          ]
         }
       ]
     ],
